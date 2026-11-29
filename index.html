@@ -3,55 +3,163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mój adres IP</title>
+    <title>Informacje o połączeniu i IP</title>
     <style>
         body {
             font-family: system-ui, -apple-system, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
             background-color: #f4f4f9;
-            color: #333;
+            color: #222;
+            padding: 1rem;
+            box-sizing: border-box;
         }
         .card {
-            background: white;
-            padding: 2rem 3rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            background: #fff;
+            padding: 2rem;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            max-width: 520px;
+            width: 100%;
+        }
+        h1 {
+            margin: 0 0 0.25rem 0;
+            font-size: 1.5rem;
+        }
+        .subtitle {
+            margin: 0 0 1.5rem 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .ip-box {
+            background: #f0f6ff;
+            border: 1px solid #cfe2ff;
+            border-radius: 10px;
+            padding: 1rem;
             text-align: center;
+            margin-bottom: 1.25rem;
+        }
+        .ip-label {
+            font-size: 0.85rem;
+            color: #444;
         }
         #ip-display {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #0066cc;
-            margin-top: 0.5rem;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #005bb5;
+            margin-top: 0.25rem;
+            word-break: break-all;
+        }
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.65rem 0;
+            border-bottom: 1px solid #eee;
+            font-size: 0.95rem;
+        }
+        .row:last-child {
+            border-bottom: none;
+        }
+        .label {
+            color: #555;
+            font-weight: 600;
+        }
+        .value {
+            text-align: right;
+            color: #111;
+        }
+        .note {
+            margin-top: 1.25rem;
+            font-size: 0.8rem;
+            color: #666;
+            line-height: 1.45;
         }
     </style>
 </head>
 <body>
 
     <div class="card">
-        <h1>Twój publiczny adres IP:</h1>
-        <div id="ip-display">Pobieranie...</div>
+        <h1>Twój adres IP i dane sieciowe</h1>
+        <p class="subtitle">Odczyt z publicznego API w przeglądarce</p>
+
+        <div class="ip-box">
+            <div class="ip-label">Wykryty publiczny adres IP</div>
+            <div id="ip-display">Pobieranie...</div>
+        </div>
+
+        <div class="row">
+            <span class="label">Dostawca internetu (ISP):</span>
+            <span class="value" id="isp-display">Pobieranie...</span>
+        </div>
+        <div class="row">
+            <span class="label">Przybliżona lokalizacja:</span>
+            <span class="value" id="loc-display">Pobieranie...</span>
+        </div>
+        <div class="row">
+            <span class="label">VPN / Proxy (wg API):</span>
+            <span class="value" id="vpn-display">Pobieranie...</span>
+        </div>
+        <div class="row">
+            <span class="label">IP stałe czy zmienne:</span>
+            <span class="value" id="type-display">Nieokreślone (brak w API)</span>
+        </div>
+        <div class="row">
+            <span class="label">Serwer DNS:</span>
+            <span class="value" id="dns-display">Niedostępne w JS</span>
+        </div>
+
+        <p class="note">
+            <strong>Uwaga techniczna:</strong> Przeglądarka nie może ominąć aktywnego VPN ani odczytać Twojego serwera DNS bez osobnego testu DNS. Rozróżnienie „stałe / zmienne IP” zależy od konfiguracji operatora i nie jest bezpośrednio zwracane przez przeglądarkę.
+        </p>
     </div>
 
     <script>
-        fetch('https://api.ipify.org?format=json')
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Błąd sieci');
+        async function loadIpInfo() {
+            try {
+                const res = await fetch('https://ipwho.is/');
+                if (!res.ok) throw new Error('Błąd odpowiedzi sieci');
+                const data = await res.json();
+
+                if (!data.success) {
+                    throw new Error(data.message || 'Błąd API');
                 }
-                return response.json();
-            })
-            .then(data => {
-                document.getElementById('ip-display').textContent = data.ip;
-            })
-            .catch(error => {
-                document.getElementById('ip-display').textContent = 'Nie udało się pobrać adresu IP.';
-                console.error('Błąd:', error);
-            });
+
+                document.getElementById('ip-display').textContent = data.ip || 'Brak';
+
+                const isp = data.connection?.isp || data.connection?.org || 'Nieznany';
+                document.getElementById('isp-display').textContent = isp;
+
+                const locParts = [data.city, data.region, data.country].filter(Boolean);
+                document.getElementById('loc-display').textContent =
+                    locParts.length ? locParts.join(', ') : 'Nieznana';
+
+                const isProxyOrVpn = Boolean(data.security?.proxy || data.security?.vpn || data.security?.tor);
+                document.getElementById('vpn-display').textContent = isProxyOrVpn
+                    ? 'Wykryto VPN / Proxy (pokazane IP może należeć do serwera VPN)'
+                    : 'Nie wykryto VPN / Proxy';
+
+                // Orientacyjna podpowiedź na podstawie typu połączenia z API (nie jest to gwarancja)
+                const connType = data.connection?.type || '';
+                document.getElementById('type-display').textContent = connType
+                    ? `Typ: ${connType} (stałe/zmienne zależne od ISP)`
+                    : 'Zależne od ISP (nie można potwierdzić w przeglądarce)';
+
+                document.getElementById('dns-display').textContent =
+                    'Przeglądarka nie udostępnia używanego DNS w JS';
+            } catch (err) {
+                document.getElementById('ip-display').textContent = 'Błąd pobierania';
+                document.getElementById('isp-display').textContent = '—';
+                document.getElementById('loc-display').textContent = '—';
+                document.getElementById('vpn-display').textContent = '—';
+                console.error(err);
+            }
+        }
+
+        loadIpInfo();
     </script>
 
 </body>
