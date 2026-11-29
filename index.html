@@ -29,7 +29,7 @@
             background-color: var(--bg);
             color: var(--text);
             padding: 2rem;
-            overflow: hidden;
+            overflow-x: hidden;
             position: relative;
         }
 
@@ -152,9 +152,9 @@
             justify-content: space-between;
             align-items: center;
             gap: 1.5rem;
-            padding: 1.25rem 0.6rem;
+            padding: 1.15rem 0.6rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            font-size: 1.1rem;
+            font-size: 1.05rem;
         }
 
         .row:last-child {
@@ -172,6 +172,198 @@
             text-align: right;
             font-weight: 600;
             color: var(--text);
+            word-break: break-word;
+        }
+
+        /* Bottom-left CHECK IP button */
+        .check-ip-btn {
+            position: fixed;
+            left: 1.5rem;
+            bottom: 1.5rem;
+            z-index: 20;
+            padding: 0.85rem 1.35rem;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            border-top-color: var(--glass-highlight);
+            border-left-color: var(--glass-highlight);
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.14) 0%,
+                rgba(255, 255, 255, 0.05) 100%
+            );
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            color: var(--text);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.7),
+                inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .check-ip-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.2) 0%,
+                rgba(255, 255, 255, 0.08) 100%
+            );
+        }
+
+        .check-ip-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Modal overlay */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 680px;
+            max-height: 86vh;
+            overflow-y: auto;
+            border-radius: 28px;
+            padding: 2rem;
+            background: linear-gradient(
+                150deg,
+                rgba(255, 255, 255, 0.12) 0%,
+                rgba(255, 255, 255, 0.04) 55%,
+                rgba(255, 255, 255, 0.08) 100%
+            );
+            backdrop-filter: blur(32px) saturate(190%);
+            -webkit-backdrop-filter: blur(32px) saturate(190%);
+            border: 1px solid var(--glass-border);
+            border-top-color: var(--glass-highlight);
+            border-left-color: var(--glass-highlight);
+            box-shadow:
+                0 28px 60px rgba(0, 0, 0, 0.85),
+                inset 0 1px 1px rgba(255, 255, 255, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .modal-title {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text);
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: var(--text);
+            border-radius: 12px;
+            width: 36px;
+            height: 36px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .ip-input {
+            flex: 1;
+            padding: 0.9rem 1.1rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .ip-input::placeholder {
+            color: var(--muted);
+        }
+
+        .ip-input:focus {
+            border-color: rgba(255, 255, 255, 0.45);
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .submit-btn {
+            padding: 0.9rem 1.4rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            background: rgba(255, 255, 255, 0.16);
+            color: var(--text);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .status-msg {
+            font-size: 0.92rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .sub-heading {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin: 1.25rem 0 0.5rem;
+        }
+
+        .modal .row {
+            padding: 0.85rem 0.35rem;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 560px) {
+            .input-group {
+                flex-direction: column;
+            }
+            .check-ip-btn {
+                left: 1rem;
+                bottom: 1rem;
+            }
         }
     </style>
 </head>
@@ -208,6 +400,52 @@
                 <span class="label">DNS server</span>
                 <span class="value" id="dns-display">unknown</span>
             </div>
+        </div>
+    </div>
+
+    <button class="check-ip-btn" id="open-check-ip" type="button">CHECK IP</button>
+
+    <div class="modal-backdrop" id="check-ip-modal" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <div class="modal-title" id="modal-title">Check IP & Browser Info</div>
+                <button class="close-btn" id="close-check-ip" type="button" aria-label="Close">✕</button>
+            </div>
+
+            <form class="input-group" id="check-ip-form">
+                <input
+                    type="text"
+                    id="custom-ip-input"
+                    class="ip-input"
+                    placeholder="paste ip to check"
+                    autocomplete="off"
+                    spellcheck="false"
+                />
+                <button type="submit" class="submit-btn">Check</button>
+            </form>
+
+            <div class="status-msg" id="check-status">Paste an IPv4 or IPv6 address above to inspect its location and network details.</div>
+
+            <div class="sub-heading">Target IP Location & Network</div>
+            <div class="rows" id="target-ip-rows">
+                <div class="row"><span class="label">IP</span><span class="value" id="t-ip">—</span></div>
+                <div class="row"><span class="label">Type</span><span class="value" id="t-type">—</span></div>
+                <div class="row"><span class="label">Continent</span><span class="value" id="t-continent">—</span></div>
+                <div class="row"><span class="label">Country</span><span class="value" id="t-country">—</span></div>
+                <div class="row"><span class="label">Region</span><span class="value" id="t-region">—</span></div>
+                <div class="row"><span class="label">City</span><span class="value" id="t-city">—</span></div>
+                <div class="row"><span class="label">Postal code</span><span class="value" id="t-postal">—</span></div>
+                <div class="row"><span class="label">Coordinates</span><span class="value" id="t-coords">—</span></div>
+                <div class="row"><span class="label">IP Timezone</span><span class="value" id="t-tz">—</span></div>
+                <div class="row"><span class="label">ISP</span><span class="value" id="t-isp">—</span></div>
+                <div class="row"><span class="label">Organization</span><span class="value" id="t-org">—</span></div>
+                <div class="row"><span class="label">ASN</span><span class="value" id="t-asn">—</span></div>
+                <div class="row"><span class="label">Domain</span><span class="value" id="t-domain">—</span></div>
+                <div class="row"><span class="label">VPN / Proxy / Tor / Hosting</span><span class="value" id="t-security">—</span></div>
+            </div>
+
+            <div class="sub-heading">Your Browser & Device Telemetry</div>
+            <div class="rows" id="browser-telemetry-rows"></div>
         </div>
     </div>
 
@@ -365,6 +603,163 @@
                 console.error(err);
             }
         }
+
+        function getWebGLRenderer() {
+            try {
+                const glCanvas = document.createElement('canvas');
+                const gl = glCanvas.getContext('webgl') || glCanvas.getContext('experimental-webgl');
+                if (!gl) return 'Unavailable';
+                const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+                if (debugInfo) {
+                    const vendor = gl.getParameter(debugInfo.UNMASKED_VENDOR_WEBGL);
+                    const renderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
+                    return [vendor, renderer].filter(Boolean).join(' — ') || 'Supported';
+                }
+                return gl.getParameter(gl.RENDERER) || 'Supported';
+            } catch {
+                return 'Unavailable';
+            }
+        }
+
+        function renderBrowserTelemetry() {
+            const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            const darkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            let storageStatus = 'Blocked';
+            try {
+                localStorage.setItem('__ip_check_test', '1');
+                localStorage.removeItem('__ip_check_test');
+                storageStatus = 'Available';
+            } catch {
+                storageStatus = 'Blocked';
+            }
+
+            const items = [
+                ['User Agent', navigator.userAgent || 'unknown'],
+                ['Platform', navigator.userAgentData?.platform || navigator.platform || 'unknown'],
+                ['Languages', (navigator.languages && navigator.languages.length) ? navigator.languages.join(', ') : (navigator.language || 'unknown')],
+                ['Timezone', Intl.DateTimeFormat().resolvedOptions().timeZone || 'unknown'],
+                ['Local Time', new Date().toLocaleString()],
+                ['Screen Resolution', `${screen.width} × ${screen.height} (avail: ${screen.availWidth} × ${screen.availHeight})`],
+                ['Viewport Size', `${window.innerWidth} × ${window.innerHeight}`],
+                ['Pixel Ratio & Color', `${window.devicePixelRatio || 1}x · ${screen.colorDepth}-bit`],
+                ['CPU Cores', navigator.hardwareConcurrency ? `${navigator.hardwareConcurrency}` : 'unknown'],
+                ['Device Memory', navigator.deviceMemory ? `~${navigator.deviceMemory} GB` : 'unknown'],
+                ['Touch Points', typeof navigator.maxTouchPoints === 'number' ? `${navigator.maxTouchPoints}` : 'unknown'],
+                ['Online Status', navigator.onLine ? 'Online' : 'Offline'],
+                ['Connection Info', conn ? [conn.effectiveType, conn.downlink ? `${conn.downlink} Mbps` : null, conn.rtt ? `${conn.rtt} ms RTT` : null].filter(Boolean).join(' · ') || 'unknown' : 'unknown'],
+                ['Color Scheme', darkMode ? 'Dark' : 'Light'],
+                ['Reduced Motion', reducedMotion ? 'Enabled' : 'Disabled'],
+                ['Cookies / LocalStorage', `${navigator.cookieEnabled ? 'Cookies ON' : 'Cookies OFF'} · Storage ${storageStatus}`],
+                ['Do Not Track', navigator.doNotTrack || window.doNotTrack || 'Unspecified'],
+                ['Referrer', document.referrer || 'Direct / None'],
+                ['GPU / WebGL', getWebGLRenderer()]
+            ];
+
+            const container = document.getElementById('browser-telemetry-rows');
+            container.innerHTML = '';
+            for (const [label, value] of items) {
+                const row = document.createElement('div');
+                row.className = 'row';
+
+                const labelEl = document.createElement('span');
+                labelEl.className = 'label';
+                labelEl.textContent = label;
+
+                const valueEl = document.createElement('span');
+                valueEl.className = 'value';
+                valueEl.textContent = value;
+
+                row.appendChild(labelEl);
+                row.appendChild(valueEl);
+                container.appendChild(row);
+            }
+        }
+
+        async function checkCustomIp(rawIp) {
+            const ip = rawIp.trim();
+            const statusEl = document.getElementById('check-status');
+
+            if (!ip) {
+                statusEl.textContent = 'Please paste an IP address first.';
+                return;
+            }
+
+            statusEl.textContent = `Checking ${ip}...`;
+            renderBrowserTelemetry();
+
+            try {
+                const res = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}`);
+                if (!res.ok) throw new Error('Network error');
+                const data = await res.json();
+
+                if (!data.success) {
+                    statusEl.textContent = `Error: ${data.message || 'Invalid IP address'}`;
+                    return;
+                }
+
+                statusEl.textContent = `Showing details for ${data.ip}`;
+                document.getElementById('t-ip').textContent = data.ip || 'unknown';
+                document.getElementById('t-type').textContent = data.type || 'unknown';
+                document.getElementById('t-continent').textContent = data.continent || 'unknown';
+                document.getElementById('t-country').textContent = [data.country, data.country_code].filter(Boolean).join(' · ') || 'unknown';
+                document.getElementById('t-region').textContent = data.region || 'unknown';
+                document.getElementById('t-city').textContent = data.city || 'unknown';
+                document.getElementById('t-postal').textContent = data.postal || 'unknown';
+                document.getElementById('t-coords').textContent =
+                    (typeof data.latitude === 'number' && typeof data.longitude === 'number')
+                        ? `${data.latitude}, ${data.longitude}`
+                        : 'unknown';
+                document.getElementById('t-tz').textContent =
+                    [data.timezone?.id, data.timezone?.utc].filter(Boolean).join(' · ') || 'unknown';
+                document.getElementById('t-isp').textContent = data.connection?.isp || 'unknown';
+                document.getElementById('t-org').textContent = data.connection?.org || 'unknown';
+                document.getElementById('t-asn').textContent = data.connection?.asn ? `AS${data.connection.asn}` : 'unknown';
+                document.getElementById('t-domain').textContent = data.connection?.domain || 'unknown';
+
+                const flags = [];
+                if (data.security?.vpn) flags.push('VPN');
+                if (data.security?.proxy) flags.push('Proxy');
+                if (data.security?.tor) flags.push('Tor');
+                if (data.security?.hosting) flags.push('Hosting');
+                document.getElementById('t-security').textContent = flags.length ? flags.join(', ') : 'None detected';
+            } catch (err) {
+                statusEl.textContent = 'Failed to fetch IP details.';
+                console.error(err);
+            }
+        }
+
+        const modal = document.getElementById('check-ip-modal');
+        const openBtn = document.getElementById('open-check-ip');
+        const closeBtn = document.getElementById('close-check-ip');
+        const form = document.getElementById('check-ip-form');
+        const input = document.getElementById('custom-ip-input');
+
+        openBtn.addEventListener('click', () => {
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            renderBrowserTelemetry();
+            input.focus();
+        });
+
+        function closeModal() {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        closeBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            checkCustomIp(input.value);
+        });
 
         loadIpInfo();
     </script>
