@@ -1,160 +1,234 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Informacje o połączeniu i IP</title>
+    <title>Connection & IP Info</title>
     <style>
+        :root {
+            --bg: #000000;
+            --text: #f8fafc;
+            --muted: rgba(248, 250, 252, 0.55);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.14);
+            --glass-highlight: rgba(255, 255, 255, 0.28);
+            --accent: #60a5fa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: system-ui, -apple-system, sans-serif;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            background-color: #f4f4f9;
-            color: #222;
-            padding: 1rem;
-            box-sizing: border-box;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 1.25rem;
+            overflow: hidden;
+            position: relative;
         }
+
+        /* Ambient light orbs behind the liquid glass */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.45;
+            z-index: 0;
+            pointer-events: none;
+            animation: float 12s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, #3b82f6, transparent 70%);
+            top: 15%;
+            left: 22%;
+        }
+
+        .orb-2 {
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, #8b5cf6, transparent 70%);
+            bottom: 15%;
+            right: 22%;
+            animation-delay: -6s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(25px, -20px) scale(1.08);
+            }
+        }
+
         .card {
-            background: #fff;
-            padding: 2rem;
-            border-radius: 14px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-            max-width: 520px;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.09) 0%,
+                rgba(255, 255, 255, 0.03) 50%,
+                rgba(255, 255, 255, 0.06) 100%
+            );
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-top-color: var(--glass-highlight);
+            border-left-color: var(--glass-highlight);
+            border-radius: 24px;
+            padding: 1.75rem;
+            max-width: 460px;
             width: 100%;
+            box-shadow:
+                0 24px 48px rgba(0, 0, 0, 0.8),
+                inset 0 1px 1px rgba(255, 255, 255, 0.25),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.05);
         }
-        h1 {
-            margin: 0 0 0.25rem 0;
-            font-size: 1.5rem;
-        }
-        .subtitle {
-            margin: 0 0 1.5rem 0;
-            color: #666;
-            font-size: 0.9rem;
-        }
+
         .ip-box {
-            background: #f0f6ff;
-            border: 1px solid #cfe2ff;
-            border-radius: 10px;
-            padding: 1rem;
+            background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.08) 0%,
+                rgba(255, 255, 255, 0.02) 100%
+            );
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-top-color: rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            padding: 1.35rem 1rem;
             text-align: center;
             margin-bottom: 1.25rem;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
+
         .ip-label {
-            font-size: 0.85rem;
-            color: #444;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
         }
+
         #ip-display {
             font-size: 1.7rem;
             font-weight: 700;
-            color: #005bb5;
-            margin-top: 0.25rem;
+            color: var(--text);
+            margin-top: 0.4rem;
             word-break: break-all;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 2px 12px rgba(255, 255, 255, 0.15);
         }
+
+        .rows {
+            display: flex;
+            flex-direction: column;
+        }
+
         .row {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             gap: 1rem;
-            padding: 0.65rem 0;
-            border-bottom: 1px solid #eee;
-            font-size: 0.95rem;
+            padding: 0.85rem 0.35rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.9rem;
         }
+
         .row:last-child {
             border-bottom: none;
+            padding-bottom: 0.25rem;
         }
+
         .label {
-            color: #555;
-            font-weight: 600;
+            color: var(--muted);
+            font-weight: 500;
+            flex-shrink: 0;
         }
+
         .value {
             text-align: right;
-            color: #111;
-        }
-        .note {
-            margin-top: 1.25rem;
-            font-size: 0.8rem;
-            color: #666;
-            line-height: 1.45;
+            font-weight: 600;
+            color: var(--text);
         }
     </style>
 </head>
 <body>
 
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
     <div class="card">
-        <h1>Twój adres IP i dane sieciowe</h1>
-        <p class="subtitle">Odczyt z publicznego API w przeglądarce</p>
-
         <div class="ip-box">
-            <div class="ip-label">Wykryty publiczny adres IP</div>
-            <div id="ip-display">Pobieranie...</div>
+            <div class="ip-label">IP</div>
+            <div id="ip-display">Loading...</div>
         </div>
 
-        <div class="row">
-            <span class="label">Dostawca internetu (ISP):</span>
-            <span class="value" id="isp-display">Pobieranie...</span>
+        <div class="rows">
+            <div class="row">
+                <span class="label">ISP</span>
+                <span class="value" id="isp-display">Loading...</span>
+            </div>
+            <div class="row">
+                <span class="label">Approximate location</span>
+                <span class="value" id="loc-display">Loading...</span>
+            </div>
+            <div class="row">
+                <span class="label">VPN / Proxy</span>
+                <span class="value" id="vpn-display">Loading...</span>
+            </div>
+            <div class="row">
+                <span class="label">Static or dynamic</span>
+                <span class="value" id="type-display">unknown</span>
+            </div>
+            <div class="row">
+                <span class="label">DNS server</span>
+                <span class="value" id="dns-display">unknown</span>
+            </div>
         </div>
-        <div class="row">
-            <span class="label">Przybliżona lokalizacja:</span>
-            <span class="value" id="loc-display">Pobieranie...</span>
-        </div>
-        <div class="row">
-            <span class="label">VPN / Proxy (wg API):</span>
-            <span class="value" id="vpn-display">Pobieranie...</span>
-        </div>
-        <div class="row">
-            <span class="label">IP stałe czy zmienne:</span>
-            <span class="value" id="type-display">Nieokreślone (brak w API)</span>
-        </div>
-        <div class="row">
-            <span class="label">Serwer DNS:</span>
-            <span class="value" id="dns-display">Niedostępne w JS</span>
-        </div>
-
-        <p class="note">
-            <strong>Uwaga techniczna:</strong> Przeglądarka nie może ominąć aktywnego VPN ani odczytać Twojego serwera DNS bez osobnego testu DNS. Rozróżnienie „stałe / zmienne IP” zależy od konfiguracji operatora i nie jest bezpośrednio zwracane przez przeglądarkę.
-        </p>
     </div>
 
     <script>
         async function loadIpInfo() {
             try {
                 const res = await fetch('https://ipwho.is/');
-                if (!res.ok) throw new Error('Błąd odpowiedzi sieci');
+                if (!res.ok) throw new Error('Network error');
                 const data = await res.json();
 
                 if (!data.success) {
-                    throw new Error(data.message || 'Błąd API');
+                    throw new Error(data.message || 'API error');
                 }
 
-                document.getElementById('ip-display').textContent = data.ip || 'Brak';
+                document.getElementById('ip-display').textContent = data.ip || 'unknown';
 
-                const isp = data.connection?.isp || data.connection?.org || 'Nieznany';
+                const isp = data.connection?.isp || data.connection?.org || 'unknown';
                 document.getElementById('isp-display').textContent = isp;
 
                 const locParts = [data.city, data.region, data.country].filter(Boolean);
                 document.getElementById('loc-display').textContent =
-                    locParts.length ? locParts.join(', ') : 'Nieznana';
+                    locParts.length ? locParts.join(', ') : 'unknown';
 
                 const isProxyOrVpn = Boolean(data.security?.proxy || data.security?.vpn || data.security?.tor);
                 document.getElementById('vpn-display').textContent = isProxyOrVpn
-                    ? 'Wykryto VPN / Proxy (pokazane IP może należeć do serwera VPN)'
-                    : 'Nie wykryto VPN / Proxy';
+                    ? 'Detected (VPN / Proxy IP)'
+                    : 'Not detected';
 
-                // Orientacyjna podpowiedź na podstawie typu połączenia z API (nie jest to gwarancja)
-                const connType = data.connection?.type || '';
-                document.getElementById('type-display').textContent = connType
-                    ? `Typ: ${connType} (stałe/zmienne zależne od ISP)`
-                    : 'Zależne od ISP (nie można potwierdzić w przeglądarce)';
-
-                document.getElementById('dns-display').textContent =
-                    'Przeglądarka nie udostępnia używanego DNS w JS';
+                document.getElementById('type-display').textContent = 'unknown';
+                document.getElementById('dns-display').textContent = 'unknown';
             } catch (err) {
-                document.getElementById('ip-display').textContent = 'Błąd pobierania';
-                document.getElementById('isp-display').textContent = '—';
-                document.getElementById('loc-display').textContent = '—';
-                document.getElementById('vpn-display').textContent = '—';
+                document.getElementById('ip-display').textContent = 'Error';
+                document.getElementById('isp-display').textContent = 'unknown';
+                document.getElementById('loc-display').textContent = 'unknown';
+                document.getElementById('vpn-display').textContent = 'unknown';
                 console.error(err);
             }
         }
