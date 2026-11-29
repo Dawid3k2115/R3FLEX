@@ -42,7 +42,6 @@
             pointer-events: none;
         }
 
-        /* Ambient light orbs behind the liquid glass */
         .orb {
             position: fixed;
             border-radius: 50%;
@@ -71,26 +70,15 @@
         }
 
         @keyframes float {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-            50% {
-                transform: translate(35px, -25px) scale(1.08);
-            }
-            100% {
-                transform: translate(-20px, 20px) scale(0.96);
-            }
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(35px, -25px) scale(1.08); }
+            100% { transform: translate(-20px, 20px) scale(0.96); }
         }
 
         .card {
             position: relative;
             z-index: 1;
-            background: linear-gradient(
-                145deg,
-                rgba(255, 255, 255, 0.09) 0%,
-                rgba(255, 255, 255, 0.03) 50%,
-                rgba(255, 255, 255, 0.06) 100%
-            );
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.06) 100%);
             backdrop-filter: blur(28px) saturate(180%);
             -webkit-backdrop-filter: blur(28px) saturate(180%);
             border: 1px solid var(--glass-border);
@@ -100,18 +88,11 @@
             padding: 2.75rem;
             max-width: 700px;
             width: 100%;
-            box-shadow:
-                0 24px 48px rgba(0, 0, 0, 0.8),
-                inset 0 1px 1px rgba(255, 255, 255, 0.25),
-                inset 0 -1px 1px rgba(255, 255, 255, 0.05);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.25), inset 0 -1px 1px rgba(255, 255, 255, 0.05);
         }
 
         .ip-box {
-            background: linear-gradient(
-                180deg,
-                rgba(255, 255, 255, 0.08) 0%,
-                rgba(255, 255, 255, 0.02) 100%
-            );
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.14);
@@ -175,7 +156,6 @@
             word-break: break-word;
         }
 
-        /* Bottom-left CHECK IP button */
         .check-ip-btn {
             position: fixed;
             left: 1.5rem;
@@ -186,11 +166,7 @@
             border: 1px solid var(--glass-border);
             border-top-color: var(--glass-highlight);
             border-left-color: var(--glass-highlight);
-            background: linear-gradient(
-                145deg,
-                rgba(255, 255, 255, 0.14) 0%,
-                rgba(255, 255, 255, 0.05) 100%
-            );
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
             backdrop-filter: blur(22px) saturate(180%);
             -webkit-backdrop-filter: blur(22px) saturate(180%);
             color: var(--text);
@@ -199,26 +175,52 @@
             letter-spacing: 0.1em;
             text-transform: uppercase;
             cursor: pointer;
-            box-shadow:
-                0 12px 30px rgba(0, 0, 0, 0.7),
-                inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.3);
             transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
         }
 
         .check-ip-btn:hover {
             transform: translateY(-2px);
-            background: linear-gradient(
-                145deg,
-                rgba(255, 255, 255, 0.2) 0%,
-                rgba(255, 255, 255, 0.08) 100%
-            );
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%);
         }
 
         .check-ip-btn:active {
             transform: translateY(0);
         }
 
-        /* Modal overlay */
+        /* === ADMIN BUTTON (right bottom, looks like CHECK IP) === */
+        .admin-btn {
+            position: fixed;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            z-index: 20;
+            padding: 0.85rem 1.35rem;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            border-top-color: var(--glass-highlight);
+            border-left-color: var(--glass-highlight);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            color: var(--text);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .admin-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%);
+        }
+
+        .admin-btn:active {
+            transform: translateY(0);
+        }
+
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -243,20 +245,13 @@
             overflow-y: auto;
             border-radius: 28px;
             padding: 2rem;
-            background: linear-gradient(
-                150deg,
-                rgba(255, 255, 255, 0.12) 0%,
-                rgba(255, 255, 255, 0.04) 55%,
-                rgba(255, 255, 255, 0.08) 100%
-            );
+            background: linear-gradient(150deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.08) 100%);
             backdrop-filter: blur(32px) saturate(190%);
             -webkit-backdrop-filter: blur(32px) saturate(190%);
             border: 1px solid var(--glass-border);
             border-top-color: var(--glass-highlight);
             border-left-color: var(--glass-highlight);
-            box-shadow:
-                0 28px 60px rgba(0, 0, 0, 0.85),
-                inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.3);
         }
 
         .modal-header {
@@ -364,6 +359,10 @@
                 left: 1rem;
                 bottom: 1rem;
             }
+            .admin-btn {
+                right: 1rem;
+                bottom: 1rem;
+            }
         }
     </style>
 </head>
@@ -404,7 +403,9 @@
     </div>
 
     <button class="check-ip-btn" id="open-check-ip" type="button">CHECK IP</button>
+    <button class="admin-btn" id="open-admin" type="button">ADMIN</button>
 
+    <!-- CHECK IP MODAL (bez zmian) -->
     <div class="modal-backdrop" id="check-ip-modal" aria-hidden="true">
         <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
             <div class="modal-header">
@@ -446,6 +447,40 @@
 
             <div class="sub-heading">Your Browser & Device Telemetry</div>
             <div class="rows" id="browser-telemetry-rows"></div>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div class="modal-backdrop" id="admin-login-modal" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="admin-login-title" style="max-width: 420px;">
+            <div class="modal-header">
+                <div class="modal-title" id="admin-login-title">Admin Login</div>
+                <button class="close-btn" id="close-admin-login" type="button" aria-label="Close">✕</button>
+            </div>
+            <form id="admin-login-form">
+                <div class="input-group" style="margin-bottom: 0.75rem;">
+                    <input type="password" id="admin-password" class="ip-input" placeholder="enter password" autocomplete="off" />
+                    <button type="submit" class="submit-btn">Login</button>
+                </div>
+                <div class="status-msg" id="admin-status">Enter admin password.</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGS MODAL -->
+    <div class="modal-backdrop" id="admin-logs-modal" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="admin-logs-title">
+            <div class="modal-header">
+                <div class="modal-title" id="admin-logs-title">Visitor Logs</div>
+                <button class="close-btn" id="close-admin-logs" type="button" aria-label="Close">✕</button>
+            </div>
+            <div class="status-msg" id="admin-logs-status">Loading logs…</div>
+            <div class="input-group" style="margin-bottom: 0.5rem;">
+                <button type="button" class="submit-btn" id="admin-refresh-btn" style="flex:1;">Refresh</button>
+                <button type="button" class="submit-btn" id="admin-clear-btn" style="flex:1;">Clear logs</button>
+            </div>
+            <div class="sub-heading">Log entries</div>
+            <div class="rows" id="admin-logs-rows"></div>
         </div>
     </div>
 
@@ -569,6 +604,95 @@
         window.addEventListener('resize', resizeCanvas);
         requestAnimationFrame(drawStars);
 
+        // ============================================================
+        // VISITOR LOGGING
+        // ============================================================
+        const VISITOR_LOG_KEY = '__visitor_logs_v1';
+        const ADMIN_PASSWORD = '2340';
+        // Optional backend endpoint. If you have a server, set e.g.:
+        // const LOG_ENDPOINT = 'https://yourdomain.com/api/log';
+        const LOG_ENDPOINT = null;
+
+        function readLocalLogs() {
+            try {
+                const raw = localStorage.getItem(VISITOR_LOG_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function writeLocalLogs(logs) {
+            try {
+                localStorage.setItem(VISITOR_LOG_KEY, JSON.stringify(logs));
+            } catch {}
+        }
+
+        async function fetchServerLogs() {
+            if (!LOG_ENDPOINT) return null;
+            try {
+                const res = await fetch(LOG_ENDPOINT, { method: 'GET' });
+                if (!res.ok) return null;
+                const data = await res.json();
+                return Array.isArray(data) ? data : null;
+            } catch {
+                return null;
+            }
+        }
+
+        async function logVisitor() {
+            // Best-effort IP lookup
+            let ip = 'unknown';
+            let info = {};
+            try {
+                const res = await fetch('https://ipwho.is/');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.success !== false) {
+                        ip = data.ip || 'unknown';
+                        info = data;
+                    }
+                }
+            } catch {}
+
+            const entry = {
+                ip,
+                timestamp: new Date().toISOString(),
+                userAgent: navigator.userAgent || 'unknown',
+                language: navigator.language || 'unknown',
+                timezone: (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'unknown'; } catch { return 'unknown'; } })(),
+                screen: `${screen.width}x${screen.height}`,
+                country: info.country || 'unknown',
+                city: info.city || 'unknown',
+                region: info.region || 'unknown',
+                isp: info.connection?.isp || info.connection?.org || 'unknown',
+                referrer: document.referrer || 'Direct / None'
+            };
+
+            // Save locally (works without backend, but only for this browser)
+            const logs = readLocalLogs();
+            logs.unshift(entry);
+            // keep only last 500 entries
+            if (logs.length > 500) logs.length = 500;
+            writeLocalLogs(logs);
+
+            // Optional: send to backend
+            if (LOG_ENDPOINT) {
+                try {
+                    await fetch(LOG_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(entry)
+                    });
+                } catch {}
+            }
+
+            return entry;
+        }
+
+        // ============================================================
+        // EXISTING IP INFO LOADER
+        // ============================================================
         async function loadIpInfo() {
             try {
                 const res = await fetch('https://ipwho.is/');
@@ -730,38 +854,179 @@
             }
         }
 
-        const modal = document.getElementById('check-ip-modal');
-        const openBtn = document.getElementById('open-check-ip');
-        const closeBtn = document.getElementById('close-check-ip');
-        const form = document.getElementById('check-ip-form');
-        const input = document.getElementById('custom-ip-input');
+        // ============================================================
+        // MODAL / UI WIRING
+        // ============================================================
+        const checkModal = document.getElementById('check-ip-modal');
+        const openCheckBtn = document.getElementById('open-check-ip');
+        const closeCheckBtn = document.getElementById('close-check-ip');
+        const checkForm = document.getElementById('check-ip-form');
+        const checkInput = document.getElementById('custom-ip-input');
 
-        openBtn.addEventListener('click', () => {
-            modal.classList.add('open');
-            modal.setAttribute('aria-hidden', 'false');
+        const adminBtn = document.getElementById('open-admin');
+        const adminLoginModal = document.getElementById('admin-login-modal');
+        const adminLogsModal = document.getElementById('admin-logs-modal');
+        const closeAdminLoginBtn = document.getElementById('close-admin-login');
+        const closeAdminLogsBtn = document.getElementById('close-admin-logs');
+        const adminLoginForm = document.getElementById('admin-login-form');
+        const adminPasswordInput = document.getElementById('admin-password');
+        const adminStatus = document.getElementById('admin-status');
+        const adminLogsRows = document.getElementById('admin-logs-rows');
+        const adminLogsStatus = document.getElementById('admin-logs-status');
+        const adminRefreshBtn = document.getElementById('admin-refresh-btn');
+        const adminClearBtn = document.getElementById('admin-clear-btn');
+
+        openCheckBtn.addEventListener('click', () => {
+            checkModal.classList.add('open');
+            checkModal.setAttribute('aria-hidden', 'false');
             renderBrowserTelemetry();
-            input.focus();
+            checkInput.focus();
         });
 
-        function closeModal() {
-            modal.classList.remove('open');
-            modal.setAttribute('aria-hidden', 'true');
+        function closeCheckModal() {
+            checkModal.classList.remove('open');
+            checkModal.setAttribute('aria-hidden', 'true');
         }
 
-        closeBtn.addEventListener('click', closeModal);
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeModal();
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        closeCheckBtn.addEventListener('click', closeCheckModal);
+        checkModal.addEventListener('click', (e) => {
+            if (e.target === checkModal) closeCheckModal();
         });
 
-        form.addEventListener('submit', (e) => {
+        // Admin open -> show login
+        adminBtn.addEventListener('click', () => {
+            adminPasswordInput.value = '';
+            adminStatus.textContent = 'Enter admin password.';
+            adminLoginModal.classList.add('open');
+            adminLoginModal.setAttribute('aria-hidden', 'false');
+            setTimeout(() => adminPasswordInput.focus(), 50);
+        });
+
+        function closeAdminLoginModal() {
+            adminLoginModal.classList.remove('open');
+            adminLoginModal.setAttribute('aria-hidden', 'true');
+        }
+
+        function closeAdminLogsModal() {
+            adminLogsModal.classList.remove('open');
+            adminLogsModal.setAttribute('aria-hidden', 'true');
+        }
+
+        closeAdminLoginBtn.addEventListener('click', closeAdminLoginModal);
+        adminLoginModal.addEventListener('click', (e) => {
+            if (e.target === adminLoginModal) closeAdminLoginModal();
+        });
+
+        closeAdminLogsBtn.addEventListener('click', closeAdminLogsModal);
+        adminLogsModal.addEventListener('click', (e) => {
+            if (e.target === adminLogsModal) closeAdminLogsModal();
+        });
+
+        adminLoginForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            checkCustomIp(input.value);
+            const pass = adminPasswordInput.value;
+            if (pass === ADMIN_PASSWORD) {
+                closeAdminLoginModal();
+                openAdminLogs();
+            } else {
+                adminStatus.textContent = 'Invalid password. Try again.';
+                adminPasswordInput.value = '';
+                adminPasswordInput.focus();
+            }
         });
 
+        async function openAdminLogs() {
+            adminLogsModal.classList.add('open');
+            adminLogsModal.setAttribute('aria-hidden', 'false');
+            await refreshAdminLogs();
+        }
+
+        async function refreshAdminLogs() {
+            adminLogsStatus.textContent = 'Loading logs…';
+            const localLogs = readLocalLogs();
+            const serverLogs = await fetchServerLogs();
+
+            let allLogs = localLogs.slice();
+            if (serverLogs && serverLogs.length) {
+                // Merge by timestamp+ip, prefer server entries
+                const seen = new Set();
+                allLogs = [];
+                for (const e of serverLogs) {
+                    const k = `${e.timestamp}|${e.ip}`;
+                    if (!seen.has(k)) { seen.add(k); allLogs.push(e); }
+                }
+                for (const e of localLogs) {
+                    const k = `${e.timestamp}|${e.ip}`;
+                    if (!seen.has(k)) { seen.add(k); allLogs.push(e); }
+                }
+                allLogs.sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
+            }
+
+            adminLogsRows.innerHTML = '';
+            if (!allLogs.length) {
+                adminLogsStatus.textContent = 'No logs yet.';
+                return;
+            }
+
+            adminLogsStatus.textContent = `Showing ${allLogs.length} entr${allLogs.length === 1 ? 'y' : 'ies'}.`;
+
+            for (const entry of allLogs) {
+                const row = document.createElement('div');
+                row.className = 'row';
+                row.style.flexDirection = 'column';
+                row.style.alignItems = 'flex-start';
+                row.style.gap = '0.35rem';
+
+                const ipEl = document.createElement('div');
+                ipEl.className = 'value';
+                ipEl.style.textAlign = 'left';
+                ipEl.style.fontSize = '1rem';
+                ipEl.textContent = entry.ip || 'unknown';
+
+                const metaEl = document.createElement('div');
+                metaEl.className = 'label';
+                metaEl.style.fontSize = '0.82rem';
+                const ts = entry.timestamp ? new Date(entry.timestamp).toLocaleString() : 'unknown time';
+                const loc = [entry.city, entry.region, entry.country].filter(Boolean).join(', ');
+                metaEl.textContent = `${ts} · ${loc || 'unknown location'} · ${entry.isp || 'unknown ISP'}`;
+
+                const uaEl = document.createElement('div');
+                uaEl.className = 'label';
+                uaEl.style.fontSize = '0.75rem';
+                uaEl.style.wordBreak = 'break-all';
+                uaEl.textContent = entry.userAgent || 'unknown UA';
+
+                row.appendChild(ipEl);
+                row.appendChild(metaEl);
+                row.appendChild(uaEl);
+                adminLogsRows.appendChild(row);
+            }
+        }
+
+        adminRefreshBtn.addEventListener('click', refreshAdminLogs);
+        adminClearBtn.addEventListener('click', () => {
+            if (!confirm('Clear all locally stored logs?')) return;
+            writeLocalLogs([]);
+            refreshAdminLogs();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            if (checkModal.classList.contains('open')) closeCheckModal();
+            if (adminLoginModal.classList.contains('open')) closeAdminLoginModal();
+            if (adminLogsModal.classList.contains('open')) closeAdminLogsModal();
+        });
+
+        checkForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            checkCustomIp(checkInput.value);
+        });
+
+        // ============================================================
+        // INIT
+        // ============================================================
         loadIpInfo();
+        logVisitor();
     </script>
 
 </body>
